@@ -5,7 +5,7 @@ import { Globe, Trophy } from "lucide-react";
 
 export default function Highlight() {
   return (
-    <section style={{ width: "100%", maxWidth: "1200px", margin: "4rem auto 8rem auto", padding: "0 2rem" }}>
+    <section style={{ width: "100%", maxWidth: "1200px", margin: "4rem auto 8rem auto", padding: "0 clamp(1rem, 4vw, 2rem)" }}>
       <div style={{ textAlign: "center", marginBottom: "3rem" }}>
         <div style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", padding: "0.5rem 1rem", background: "rgba(245,158,11,0.1)", borderRadius: "999px", color: "#f59e0b", marginBottom: "1rem" }}>
           <Globe size={16} />
@@ -19,7 +19,7 @@ export default function Highlight() {
         </p>
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(350px, 1fr))", gap: "2rem" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 350px), 1fr))", gap: "2rem" }}>
         
         {/* Award 1 */}
         <motion.div 
@@ -30,7 +30,7 @@ export default function Highlight() {
           style={{ overflow: "hidden", display: "flex", flexDirection: "column", border: "1px solid rgba(245,158,11,0.25)", background: "var(--card-bg)" }}
         >
           <div style={{ width: "100%", height: "280px", background: "url(/award1.jpg) center/cover" }} />
-          <div style={{ padding: "2.5rem", flex: 1, display: "flex", flexDirection: "column" }}>
+          <div style={{ padding: "clamp(1.5rem, 4vw, 2.5rem)", flex: 1, display: "flex", flexDirection: "column" }}>
             <h3 style={{ fontSize: "1.5rem", fontWeight: 700, marginBottom: "0.5rem", color: "var(--text-title)" }}>2nd Runner-up, Creativity & Exploration</h3>
             <h4 style={{ color: "#f59e0b", fontWeight: 600, marginBottom: "1.5rem" }}>CODE International @ Universitas Brawijaya</h4>
             <p style={{ color: "var(--text-muted)", lineHeight: 1.7, marginBottom: "2rem", flex: 1 }}>
@@ -59,7 +59,7 @@ export default function Highlight() {
           style={{ overflow: "hidden", display: "flex", flexDirection: "column", border: "1px solid rgba(245,158,11,0.25)", background: "var(--card-bg)" }}
         >
           <div style={{ width: "100%", height: "280px", background: "url(/award2.jpg) center/cover" }} />
-          <div style={{ padding: "2.5rem", flex: 1, display: "flex", flexDirection: "column" }}>
+          <div style={{ padding: "clamp(1.5rem, 4vw, 2.5rem)", flex: 1, display: "flex", flexDirection: "column" }}>
             <h3 style={{ fontSize: "1.5rem", fontWeight: 700, marginBottom: "0.5rem", color: "var(--text-title)" }}>2nd Place: Best Paper Presentation</h3>
             <h4 style={{ color: "#f59e0b", fontWeight: 600, marginBottom: "1.5rem" }}>FACE IT CODE INTERNATIONAL 2024</h4>
             <p style={{ color: "var(--text-muted)", lineHeight: 1.7, marginBottom: "2rem", flex: 1 }}>

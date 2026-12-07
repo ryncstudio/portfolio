@@ -8,7 +8,7 @@ import Navbar from "@/components/Navbar";
 import Services from "@/components/Services";
 import Highlight from "@/components/Highlight";
 import About from "@/components/About";
-import Contact from "@/components/Contact";
+import TypewriterRole from "@/components/TypewriterRole";
 
 export default function Home() {
   const containerVariants = {
@@ -40,9 +40,7 @@ export default function Home() {
         <h1 style={{ fontSize: "clamp(2.5rem, 8vw, 4.5rem)", fontWeight: 700, lineHeight: 1.1, marginBottom: "1.2rem", letterSpacing: "-0.03em", color: "var(--text-title)" }}>
           Hi, I'm <span style={{ color: "var(--accent-primary)" }}>Ralph Daniel</span>.
         </h1>
-        <h2 style={{ fontSize: "clamp(1.2rem, 4vw, 2rem)", fontWeight: 500, color: "var(--text-title)", marginBottom: "1.5rem" }}>
-          Full-Stack Engineer & Mobile Developer
-        </h2>
+        <TypewriterRole />
         <p style={{ fontSize: "clamp(1rem, 3vw, 1.1rem)", color: "var(--text-muted)", maxWidth: "700px", margin: "0 auto 2.5rem auto", lineHeight: 1.6 }}>
           I combine strong technical expertise in the Android SDK, TypeScript, and backend architectures 
           with a refined eye for UI/UX and graphic design. An entrepreneurial problem-solver passionate about crafting end-to-end digital products.
@@ -90,7 +88,7 @@ export default function Home() {
         style={{ scrollMarginTop: "6rem" }}
       >
         {/* Core Tech Stack */}
-        <motion.div variants={itemVariants} className="glass-panel" style={{ gridColumn: "span 2", padding: "2.5rem", display: "flex", flexDirection: "column" }}>
+        <motion.div variants={itemVariants} className="glass-panel bento-span-2" style={{ padding: "clamp(1.5rem, 3vw, 2.5rem)", display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "1rem", marginBottom: "1.5rem" }}>
             <div style={{ padding: "0.75rem", background: "rgba(59,130,246,0.1)", borderRadius: "12px", color: "var(--accent-primary)" }}>
               <Code2 size={24} />
@@ -109,7 +107,7 @@ export default function Home() {
         </motion.div>
 
         {/* Mobile Dev */}
-        <motion.div variants={itemVariants} className="glass-panel" style={{ gridColumn: "span 2", padding: "2.5rem", display: "flex", flexDirection: "column" }}>
+        <motion.div variants={itemVariants} className="glass-panel bento-span-2" style={{ padding: "clamp(1.5rem, 3vw, 2.5rem)", display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "1rem", marginBottom: "1.5rem" }}>
             <div style={{ padding: "0.75rem", background: "rgba(168,85,247,0.1)", borderRadius: "12px", color: "var(--accent-secondary)" }}>
               <Smartphone size={24} />
@@ -149,7 +147,7 @@ export default function Home() {
         </motion.div>
 
         {/* National Awards & Recognition */}
-        <motion.div variants={itemVariants} className="glass-panel" style={{ gridColumn: "span 2", padding: "2.5rem", display: "flex", flexDirection: "column" }}>
+        <motion.div variants={itemVariants} className="glass-panel bento-span-2" style={{ padding: "clamp(1.5rem, 3vw, 2.5rem)", display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "1rem", marginBottom: "1.5rem" }}>
             <div style={{ padding: "0.75rem", background: "rgba(245,158,11,0.1)", borderRadius: "12px", color: "#f59e0b" }}>
               <Award size={24} />
@@ -170,8 +168,6 @@ export default function Home() {
       <Projects />
       
       <Experience />
-
-      <Contact />
       
       {/* Footer */}
       <footer style={{ width: "100%", padding: "4rem 2rem", textAlign: "center", borderTop: "1px solid var(--card-border)", marginTop: "4rem" }}>
@@ -179,7 +175,7 @@ export default function Home() {
         <p style={{ color: "var(--text-muted)", marginBottom: "2rem" }}>Open for new opportunities and collaborations.</p>
         
         <div style={{ display: "flex", gap: "1.5rem", justifyContent: "center", marginBottom: "2rem" }}>
-          <a href="https://github.com" target="_blank" rel="noreferrer" className="glass-panel" style={{ padding: "0.75rem", display: "inline-flex", color: "var(--text-title)" }}>
+          <a href="https://github.com/ryncstudio" target="_blank" rel="noreferrer" className="glass-panel" style={{ padding: "0.75rem", display: "inline-flex", color: "var(--text-title)" }}>
             <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
           </a>
           <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="glass-panel" style={{ padding: "0.75rem", display: "inline-flex", color: "var(--text-title)" }}>
@@ -190,7 +186,7 @@ export default function Home() {
           </a>
         </div>
         <p style={{ color: "var(--text-muted)", fontSize: "0.85rem" }}>
-          © 2026 Ralph Daniel Bersonda. Designed & Built with Next.js & Framer Motion.
+          © 2026 Ralph Daniel Bersonda.
         </p>
       </footer>
     </main>

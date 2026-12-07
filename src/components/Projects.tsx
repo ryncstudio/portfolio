@@ -37,6 +37,7 @@ interface Project {
   icon: React.ReactNode;
   link?: string;
   linkLabel?: string;
+  stageLabel?: string;
   statusBadge?: string;
   isLive?: boolean;
   playlistId?: string;
@@ -98,12 +99,14 @@ const projects: Project[] = [
     category: "Web & Mobile",
     type: "Website & Mobile Application",
     domain: "suki-negosyo.vercel.app",
-    description: "Unified business ecosystem connecting local merchants and consumers through a robust synchronized web platform and native mobile application.",
-    tech: ["React", "React Native", "Next.js", "Vercel"],
+    description: "Mobile Developer & UI/UX Designer for SUKI Negosyo—designing and building the mobile interface and user experience for inventory, sales recording, barcode scanning, and digital receipts for Filipino businesses.",
+    tech: ["Mobile Development", "UI/UX Design", "React Native", "Figma"],
     color: "linear-gradient(135deg, #10b981, #059669)",
     glowColor: "rgba(16, 185, 129, 0.25)",
     icon: <Store size={28} />,
+    previewImage: "/suki-preview.png",
     link: "https://suki-negosyo.vercel.app",
+    stageLabel: "Mobile Dev & UI/UX",
     isLive: true,
     statusBadge: "LIVE",
   },
@@ -117,34 +120,57 @@ const projects: Project[] = [
     color: "linear-gradient(135deg, #8b5cf6, #7c3aed)",
     glowColor: "rgba(139, 92, 246, 0.25)",
     icon: <Bot size={28} />,
+    previewImage: "/digitalrb-preview.jpg",
     statusBadge: "AI ENGINE",
   },
   {
     title: "SUGBO TA!",
     category: "Web & Mobile",
     type: "Tourism Web & Mobile App",
-    domain: "app://sugbota.cebu",
-    description: "Interactive travel and tourism guide application for Cebu (Sugbo), showcasing local hotspots, heritage trails, dining destinations, and interactive maps.",
-    tech: ["Android SDK", "React", "Mobile App", "Maps API"],
+    domain: "figma.com/sugbo-ta-app-ui",
+    description: "Interactive travel and tourism guide application for Cebu (Sugbo), showcasing local hotspots, heritage trails, dining destinations, and interactive maps. Currently in UI/UX design and prototyping in Figma.",
+    tech: ["Figma", "Android SDK", "React", "Maps API"],
     color: "linear-gradient(135deg, #0284c7, #0369a1)",
     glowColor: "rgba(2, 132, 199, 0.25)",
     icon: <Compass size={28} />,
-    statusBadge: "APP & WEB",
+    previewImage: "/sugbota-preview.jpg",
+    link: "https://www.figma.com/design/ZF6oEbJO3LZCajJq6ICDcF/SUGBO-TA--APP-UI?node-id=0-1&t=VwHA7jgQgor2fNhM-1",
+    linkLabel: "View Figma Design",
+    stageLabel: "In Design (Figma)",
+    statusBadge: "FIGMA UI",
   },
   {
     title: "Filkart",
     category: "Web & Mobile",
     type: "E-Commerce Mobile Application",
     domain: "play.google.com/com.filkart.shop",
-    description: "Dynamic e-commerce mobile application crafted for smooth mobile shopping, intuitive product search, cart synchronization, and rapid checkout flows.",
-    tech: ["React Native", "Android SDK", "Mobile UI", "Firebase"],
+    description: "Mobile Developer & UI/UX Designer for Filkart—designing and engineering smooth mobile shopping experiences, intuitive product discovery, cart synchronization, and rapid checkout flows.",
+    tech: ["Mobile Development", "UI/UX Design", "React Native", "Android SDK"],
     color: "linear-gradient(135deg, #ec4899, #db2777)",
     glowColor: "rgba(236, 72, 153, 0.25)",
     icon: <Smartphone size={28} />,
+    previewImage: "/filkart-preview.jpg",
     link: "https://play.google.com/store/apps/details?id=com.filkart.shop&pcampaignid=web_share",
     linkLabel: "Get on Google Play",
+    stageLabel: "Mobile Dev & UI/UX",
     isLive: true,
     statusBadge: "PLAY STORE",
+  },
+  {
+    title: "Rachel Louisjuste — AAMW Marketing",
+    category: "Web & Mobile",
+    type: "UI/UX Website Prototype",
+    domain: "figma.com/rachel-louisjuste",
+    description: "Designed the website UI/UX and clickable Figma prototype for Rachel Louisjuste (AAMW Marketing), a business insurance & marketing client under Creators Value / Kreativ Kat.",
+    tech: ["Figma", "UI/UX Design", "Web Design", "Creators Value Client"],
+    color: "linear-gradient(135deg, #0284c7, #1e40af)",
+    glowColor: "rgba(2, 132, 199, 0.25)",
+    icon: <Palette size={28} />,
+    previewImage: "/aamw-preview.jpg",
+    link: "https://www.figma.com/proto/pTkvPIz8a1g1OzHNuWsnZ9/Rachel-Louisjuste-Website?node-id=83-209&t=hNEtNdBm89z1fAMA-1&scaling=scale-down-width&content-scaling=fixed&page-id=83%3A208&starting-point-node-id=83%3A209",
+    linkLabel: "View Figma Prototype",
+    stageLabel: "Client Work (Creators Value)",
+    statusBadge: "FIGMA UI",
   },
   {
     title: "Creators Value / Kreativ Kat Visuals",
@@ -269,7 +295,7 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      style={{ width: "100%", maxWidth: "1240px", margin: "8rem auto", padding: "0 2rem", scrollMarginTop: "6rem" }}
+      style={{ width: "100%", maxWidth: "1240px", margin: "8rem auto", padding: "0 clamp(1rem, 4vw, 2rem)", scrollMarginTop: "6rem" }}
     >
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -294,7 +320,7 @@ export default function Projects() {
             Portfolio Showcase
           </span>
         </div>
-        <h2 style={{ fontSize: "3rem", fontWeight: 700, marginBottom: "1rem" }}>Featured Works</h2>
+        <h2 style={{ fontSize: "clamp(2rem, 6vw, 3rem)", fontWeight: 700, marginBottom: "1rem" }}>Featured Works</h2>
         <p
           style={{
             color: "var(--text-muted)",
@@ -363,7 +389,7 @@ export default function Projects() {
 
       <motion.div
         layout
-        style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(360px, 1fr))", gap: "2rem" }}
+        style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 360px), 1fr))", gap: "2rem" }}
       >
         <AnimatePresence mode="popLayout">
           {filteredProjects.map((project) => {
@@ -726,7 +752,7 @@ export default function Projects() {
                 ) : project.previewImage ? (
                   /* Website / App Screenshot Preview */
                   <a
-                    href={project.link || "#"}
+                    href={project.link}
                     target={project.link ? "_blank" : undefined}
                     rel={project.link ? "noopener noreferrer" : undefined}
                     style={{
@@ -736,6 +762,7 @@ export default function Projects() {
                       display: "block",
                       borderBottom: "1px solid var(--card-border)",
                       background: "#111",
+                      cursor: project.link ? "pointer" : "default",
                     }}
                     title={project.link ? `Visit ${project.title}` : project.title}
                   >
@@ -1015,7 +1042,7 @@ export default function Projects() {
                           {project.linkLabel || "Visit Live Site"} <ArrowUpRight size={15} />
                         </a>
                         <span style={{ fontSize: "0.8rem", color: "var(--text-muted)", fontWeight: 500 }}>
-                          Production
+                          {project.stageLabel || "Production"}
                         </span>
                       </>
                     ) : (
@@ -1042,7 +1069,7 @@ export default function Projects() {
                           Web & Mobile Build
                         </div>
                         <span style={{ fontSize: "0.8rem", color: "var(--text-muted)", fontWeight: 500 }}>
-                          Production
+                          {project.stageLabel || "Production"}
                         </span>
                       </>
                     )}

@@ -80,7 +80,7 @@ const services = [
 
 export default function Services() {
   return (
-    <section id="services" style={{ width: "100%", maxWidth: "1200px", margin: "8rem auto", padding: "0 2rem", scrollMarginTop: "6rem" }}>
+    <section id="services" style={{ width: "100%", maxWidth: "1200px", margin: "8rem auto", padding: "0 clamp(1rem, 4vw, 2rem)", scrollMarginTop: "6rem" }}>
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -88,11 +88,11 @@ export default function Services() {
         style={{ marginBottom: "4rem", textAlign: "center" }}
       >
         <span style={{ fontSize: "0.9rem", color: "var(--accent-primary)", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em" }}>What I Do</span>
-        <h2 style={{ fontSize: "3rem", fontWeight: 700, marginBottom: "1rem", marginTop: "0.5rem", color: "var(--text-title)" }}>My Services</h2>
+        <h2 style={{ fontSize: "clamp(2rem, 6vw, 3rem)", fontWeight: 700, marginBottom: "1rem", marginTop: "0.5rem", color: "var(--text-title)" }}>My Services</h2>
         <p style={{ color: "var(--text-muted)", fontSize: "1.1rem", maxWidth: "600px", margin: "0 auto" }}>End-to-end digital solutions spanning engineering, design, and marketing.</p>
       </motion.div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "1.5rem" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))", gap: "1.5rem" }}>
         {services.map((svc, idx) => (
           <motion.div
             key={idx}

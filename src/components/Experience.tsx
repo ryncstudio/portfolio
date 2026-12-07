@@ -80,6 +80,16 @@ export default function Experience() {
       color: "#f59e0b"
     },
     {
+      role: "Udemy Business Upskilling & Certifications",
+      company: "Udemy (Sponsored by Accenture)",
+      date: "Jan 2025 – April 2025",
+      badge: "Training",
+      description: "Completed Accenture-sponsored, self-paced technical video courses on Udemy during my OJT period—earning multiple completion certificates to strengthen practical skills in data workflows and software development.",
+      skills: ["Udemy Business", "Accenture-Sponsored", "Verified Certificates", "Self-Paced Upskilling"],
+      icon: <Award size={22} />,
+      color: "#0ea5e9"
+    },
+    {
       role: "OJT Data Analyst",
       company: "NOAH Business Application",
       date: "Jan 2025 – April 2025",
@@ -120,7 +130,7 @@ export default function Experience() {
   };
 
   return (
-    <section id="experience" style={{ width: "100%", maxWidth: "1000px", margin: "8rem auto", padding: "0 2rem", scrollMarginTop: "6rem" }}>
+    <section id="experience" style={{ width: "100%", maxWidth: "1000px", margin: "8rem auto", padding: "0 clamp(1rem, 4vw, 2rem)", scrollMarginTop: "6rem" }}>
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -131,9 +141,9 @@ export default function Experience() {
           <Briefcase size={16} />
           <span style={{ fontSize: "0.85rem", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em" }}>Career & Milestones</span>
         </div>
-        <h2 style={{ fontSize: "3rem", fontWeight: 700, marginBottom: "1rem", color: "var(--text-title)" }}>Experience & Training</h2>
+        <h2 style={{ fontSize: "clamp(2rem, 6vw, 3rem)", fontWeight: 700, marginBottom: "1rem", color: "var(--text-title)" }}>Experience & Training</h2>
         <p style={{ color: "var(--text-muted)", fontSize: "1.1rem", maxWidth: "600px", margin: "0 auto 2.5rem auto", lineHeight: 1.6 }}>
-          My chronological progression through industry engineering, specialized design training, and academic foundations.
+          My chronological progression through industry engineering, specialized technical & design training, and academic foundations.
         </p>
 
         {/* Filter Tabs */}
@@ -187,14 +197,14 @@ export default function Experience() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95 }}
               transition={{ duration: 0.3, delay: idx * 0.05 }}
-              style={{ display: "flex", gap: "1.75rem", position: "relative" }}
+              style={{ display: "flex", gap: "clamp(0.75rem, 3vw, 1.75rem)", position: "relative" }}
             >
               {/* Left Icon Node */}
               <div style={{ display: "flex", flexDirection: "column", alignItems: "center", flexShrink: 0 }}>
                 <div style={{ 
-                  width: "50px", 
-                  height: "50px", 
-                  borderRadius: "16px", 
+                  width: "clamp(38px, 8vw, 50px)", 
+                  height: "clamp(38px, 8vw, 50px)", 
+                  borderRadius: "14px", 
                   background: "var(--card-bg)", 
                   border: `1.5px solid ${exp.color}`, 
                   boxShadow: `0 0 20px -3px ${exp.color}40`,
@@ -214,7 +224,7 @@ export default function Experience() {
                 whileHover={{ x: 6 }}
                 className="glass-panel"
                 style={{ 
-                  padding: "2rem", 
+                  padding: "clamp(1.25rem, 3.5vw, 2rem)", 
                   flex: 1, 
                   background: "var(--card-bg)",
                   border: "1px solid var(--card-border)",

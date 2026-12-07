@@ -3,6 +3,8 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import { User } from "lucide-react";
+import TechMarquee from "./TechMarquee";
+import GitHubContributions from "./GitHubContributions";
 
 // You can add as many photos as you want here!
 const photos = ["/about1.jpg", "/about2.jpg", "/about3.jpg"];
@@ -15,21 +17,21 @@ export default function About() {
   };
 
   return (
-    <section id="about" style={{ width: "100%", maxWidth: "1200px", margin: "8rem auto", padding: "0 2rem", scrollMarginTop: "6rem" }}>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: "4rem", alignItems: "center" }}>
+    <section id="about" style={{ width: "100%", maxWidth: "1200px", margin: "8rem auto", padding: "0 clamp(1rem, 4vw, 2rem)", scrollMarginTop: "6rem" }}>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: "clamp(2rem, 5vw, 4rem)", alignItems: "center" }}>
         
         {/* Text Side */}
         <motion.div 
           initial={{ opacity: 0, x: -20 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          style={{ flex: "1 1 400px" }}
+          style={{ flex: "1 1 min(100%, 360px)" }}
         >
           <div style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", padding: "0.5rem 1rem", background: "rgba(59,130,246,0.1)", borderRadius: "999px", color: "var(--accent-primary)", marginBottom: "1.5rem" }}>
             <User size={16} />
             <span style={{ fontSize: "0.85rem", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em" }}>About Me</span>
           </div>
-          <h2 style={{ fontSize: "3rem", fontWeight: 700, marginBottom: "1.5rem", color: "var(--text-title)" }}>
+          <h2 style={{ fontSize: "clamp(2rem, 6vw, 3rem)", fontWeight: 700, marginBottom: "1.5rem", color: "var(--text-title)" }}>
             Bridging the gap between <span style={{ color: "var(--accent-primary)" }}>logic</span> and <span style={{ color: "#ec4899" }}>creativity</span>.
           </h2>
           <p style={{ color: "var(--text-muted)", fontSize: "1.1rem", lineHeight: 1.8, marginBottom: "1.5rem" }}>
@@ -45,7 +47,7 @@ export default function About() {
           initial={{ opacity: 0, x: 20 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          style={{ flex: "1 1 400px", display: "flex", justifyContent: "center", perspective: "1000px" }}
+          style={{ flex: "1 1 min(100%, 360px)", display: "flex", justifyContent: "center", perspective: "1000px" }}
         >
           <div 
             onClick={handleNext}
@@ -73,13 +75,13 @@ export default function About() {
                 </div>
               </motion.div>
             </AnimatePresence>
-            <p style={{ position: "absolute", bottom: "-2.5rem", width: "100%", textAlign: "center", color: "var(--text-muted)", fontSize: "0.95rem", fontWeight: 500 }}>
-              📸 Click photo to view album
-            </p>
           </div>
         </motion.div>
 
       </div>
+
+      <TechMarquee />
+      <GitHubContributions />
     </section>
   );
 }
